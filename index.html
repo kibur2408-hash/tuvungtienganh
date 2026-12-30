@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WordSpace - Học từ vựng tiếng Anh</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">W</span> WordSpace</a>
+    <nav>
+      <button class="nav-btn active" data-view="library">Từ vựng</button>
+      <button class="nav-btn" data-view="flashcards">Flashcards</button>
+      <button class="nav-btn" data-view="gravity">Gravity</button>
+    </nav>
+    <span class="top-note">Học một chút mỗi ngày</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">YOUR DAILY ENGLISH SPACE</p>
+        <h1>Học từ mới.<br><span>Nhớ lâu hơn.</span></h1>
+        <p class="hero-copy">Lưu từ vựng của bạn, ôn tập bằng flashcard và thử thách phản xạ với trò chơi Gravity.</p>
+        <button class="primary-btn" id="heroAddBtn">+ Thêm từ mới</button>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="hero-card card-back">remember</div>
+        <div class="hero-card card-front"><span>hello</span><small>/həˈləʊ/ · xin chào</small><b>✦</b></div>
+        <span class="spark spark-one">✳</span><span class="spark spark-two">✦</span>
+      </div>
+    </section>
+
+    <section class="stats">
+      <div class="stat"><span class="stat-icon">▤</span><div><strong id="wordCount">0</strong><small>Từ đã lưu</small></div></div>
+      <div class="stat"><span class="stat-icon">◫</span><div><strong id="reviewCount">0</strong><small>Lượt ôn tập</small></div></div>
+      <div class="stat"><span class="stat-icon">◎</span><div><strong id="knownCount">0</strong><small>Từ đã nhớ</small></div></div>
+    </section>
+
+    <section class="view active" id="libraryView">
+      <div class="section-heading">
+        <div><p class="eyebrow">MY COLLECTION</p><h2>Bộ từ vựng của tôi</h2></div>
+        <button class="primary-btn" id="addBtn">+ Thêm từ</button>
+      </div>
+      <div class="toolbar">
+        <label class="search-box">⌕ <input id="searchInput" placeholder="Tìm từ tiếng Anh hoặc nghĩa tiếng Việt..."></label>
+        <select id="categoryFilter" aria-label="Lọc chủ đề"><option value="all">Tất cả chủ đề</option></select>
+      </div>
+      <div id="wordGrid" class="word-grid"></div>
+      <div class="empty-state" id="emptyState" hidden><div class="empty-icon">✎</div><h3>Chưa có từ vựng nào</h3><p>Thêm từ đầu tiên hoặc dùng bộ từ mẫu để bắt đầu học.</p><button class="primary-btn" id="emptyAddBtn">Thêm từ đầu tiên</button></div>
+    </section>
+
+    <section class="view" id="flashcardsView">
+      <div class="section-heading"><div><p class="eyebrow">REMEMBER BY RECALLING</p><h2>Flashcards</h2><p class="muted">Nhìn từ tiếng Anh, thử nhớ nghĩa rồi lật thẻ.</p></div></div>
+      <div class="study-layout">
+        <div class="flashcard-wrap">
+          <div class="flashcard" id="flashcard" tabindex="0" role="button" aria-label="Lật flashcard">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front"><span class="card-label">ENGLISH WORD</span><img id="flashImage" alt="Minh họa từ vựng"><h2 id="flashWord">hello</h2><p>Nhấn vào thẻ để xem nghĩa</p></div>
+              <div class="flash-face flash-back"><span class="card-label">VIETNAMESE MEANING</span><h2 id="flashMeaning">xin chào</h2><p id="flashExample"></p></div>
+            </div>
+          </div>
+          <div class="flash-actions"><button class="secondary-btn" id="prevCard">← Trước</button><button class="primary-btn" id="flipCard">Lật thẻ</button><button class="secondary-btn" id="nextCard">Tiếp →</button></div>
+          <div class="card-progress"><span id="cardPosition">1 / 1</span><div class="progress-track"><div id="cardProgress" class="progress-fill"></div></div></div>
+          <div class="know-actions"><button class="know-btn" id="unknownBtn">↻ Cần ôn lại</button><button class="know-btn known" id="knownBtn">✓ Đã nhớ</button></div>
+        </div>
+        <aside class="study-tip"><span class="tip-icon">✦</span><h3>Mẹo ghi nhớ</h3><p>Đừng lật thẻ quá nhanh. Hãy thử tự nói nghĩa tiếng Việt và đặt một câu tiếng Anh trước khi xem đáp án.</p><div class="tip-line"></div><strong>Ôn tập ngắt quãng</strong><p>Ôn lại những từ khó nhiều lần, cách nhau một khoảng thời gian để ghi nhớ lâu hơn.</p></aside>
+      </div>
+    </section>
+
+    <section class="view" id="gravityView">
+      <div class="section-heading"><div><p class="eyebrow">WORD FALLING CHALLENGE</p><h2>Gravity <span class="live-dot"></span></h2><p class="muted">Từ tiếng Anh sẽ rơi xuống. Gõ nghĩa tiếng Việt trước khi chạm đáy!</p></div></div>
+      <div class="gravity-shell">
+        <div class="game-top"><div><span class="game-label">ĐIỂM</span><strong id="score">0</strong></div><div><span class="game-label">MẠNG</span><strong id="lives">♥ ♥ ♥</strong></div><div><span class="game-label">TỐC ĐỘ</span><strong id="level">1</strong></div></div>
+        <div class="game-field" id="gameField">
+          <div class="game-intro" id="gameIntro"><div class="gravity-symbol">↓</div><h3>Sẵn sàng thử thách?</h3><p>Nhìn từ tiếng Anh rơi xuống và gõ nghĩa tiếng Việt vào ô bên dưới.</p><button class="primary-btn" id="startGameBtn">Bắt đầu chơi</button><p class="small-hint">Bạn có thể nhấn “Gợi ý” nếu chưa nhớ nghĩa.</p></div>
+          <div class="game-over" id="gameOver" hidden><h3>Trò chơi kết thúc!</h3><p>Điểm của bạn: <strong id="finalScore">0</strong></p><button class="primary-btn" id="restartGameBtn">Chơi lại</button></div>
+          <div class="ground-line"></div>
+        </div>
+        <div class="answer-row"><input id="answerInput" autocomplete="off" placeholder="Gõ nghĩa tiếng Việt ở đây..." disabled><button class="primary-btn" id="submitAnswer" disabled>Trả lời</button></div>
+        <div class="game-tools"><button class="hint-btn" id="hintBtn" disabled>✦ Gợi ý</button><p id="hintText">Gợi ý sẽ xuất hiện ở đây.</p><button class="text-btn" id="stopGameBtn" disabled>Dừng trò chơi</button></div>
+      </div>
+      <div class="how-to"><strong>Cách chơi</strong><span>1. Đọc từ tiếng Anh trên màn hình.</span><span>2. Gõ nghĩa tiếng Việt rồi nhấn Enter.</span><span>3. Trả lời đúng để ghi điểm. Đừng để từ chạm đáy!</span></div>
+    </section>
+  </main>
+
+  <footer>WordSpace <span>·</span> Học từ vựng theo cách của bạn.</footer>
+
+  <dialog id="wordDialog">
+    <form id="wordForm" method="dialog">
+      <div class="dialog-head"><div><p class="eyebrow">BUILD YOUR VOCABULARY</p><h2 id="dialogTitle">Thêm từ mới</h2></div><button type="button" class="close-btn" id="closeDialog" aria-label="Đóng">×</button></div>
+      <label>Từ tiếng Anh <input id="englishInput" required placeholder="Ví dụ: beautiful"></label>
+      <label>Nghĩa tiếng Việt <input id="vietnameseInput" required placeholder="Ví dụ: xinh đẹp"></label>
+      <label>Chủ đề <input id="topicInput" placeholder="Ví dụ: Daily life"></label>
+      <label>Câu ví dụ <input id="exampleInput" placeholder="She has a beautiful smile."></label>
+      <label>Link hình minh họa (không bắt buộc) <input id="imageInput" type="url" placeholder="https://..."></label>
+      <p class="form-note">Nếu không nhập link ảnh, trang sẽ tự tìm ảnh minh họa theo từ tiếng Anh.</p>
+      <div class="dialog-actions"><button type="button" class="secondary-btn" id="cancelDialog">Hủy</button><button class="primary-btn" type="submit">Lưu từ vựng</button></div>
+    </form>
+  </dialog>
+  <script src="script.js"></script>
+</body>
+</html>
